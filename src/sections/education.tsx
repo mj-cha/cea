@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, BookOpen, Check, Play, ShieldCheck } from "lucide-react";
 import { CourseDetailModal } from "@/components/course-detail-modal";
+import { getCourseCoverUrl } from "@/data/course-syllabus";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -133,12 +134,34 @@ export function Education() {
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((c) => (
+          {list.map((c) => {
+            const coverUrl = getCourseCoverUrl(c.id);
+            return (
             <Card
               key={c.id}
-              className="group animate-fade-up gap-0 py-0 transition-[border-color,translate] duration-200 hover:-translate-y-0.5 hover:ring-primary/40"
+              className="group animate-fade-up gap-0 overflow-hidden py-0 transition-[border-color,translate] duration-200 hover:-translate-y-0.5 hover:ring-primary/40"
             >
-              <CardHeader className="px-6 pt-6 pb-5">
+              <button
+                type="button"
+                onClick={() => setDetailCourse(c)}
+                aria-label={`${c.title} 상세 커리큘럼 보기`}
+                className="relative aspect-video w-full overflow-hidden border-b bg-slate-950 text-left"
+              >
+                {coverUrl ? (
+                  <img
+                    src={coverUrl}
+                    alt={c.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 p-5 text-white">
+                    <span className="font-mono text-[11px] font-bold tracking-wider text-blue-300">CEA ESG ACADEMY</span>
+                    <p className="line-clamp-2 text-base leading-snug font-extrabold">{c.title}</p>
+                  </div>
+                )}
+              </button>
+              <CardHeader className="px-6 pt-5 pb-5">
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className={cn("rounded-full px-3 py-1 text-[12px] font-bold", levelTone[c.level])}>{c.level}</span>
@@ -224,7 +247,8 @@ export function Education() {
                 </div>
               </CardFooter>
             </Card>
-          ))}
+            );
+          })}
         </div>
 
         <p className="mt-8 text-[13px] text-muted-foreground">

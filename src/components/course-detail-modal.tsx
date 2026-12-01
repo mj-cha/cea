@@ -3,7 +3,7 @@ import { ArrowRight, Award, BookOpen, CheckCircle2, FileSpreadsheet, Play, X } f
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Course } from "@/data/courses";
-import { getCourseSyllabus } from "@/data/course-syllabus";
+import { getCourseCoverUrl, getCourseSyllabus } from "@/data/course-syllabus";
 
 export function CourseDetailModal({
   course,
@@ -30,6 +30,7 @@ export function CourseDetailModal({
 
   if (!course) return null;
   const syllabus = getCourseSyllabus(course);
+  const coverUrl = getCourseCoverUrl(course.id);
 
   return (
     <div
@@ -77,6 +78,11 @@ export function CourseDetailModal({
         </div>
 
         <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
+          {coverUrl && (
+            <div className="aspect-video w-full overflow-hidden rounded-xl border bg-slate-950">
+              <img src={coverUrl} alt={course.title} className="h-full w-full object-cover" />
+            </div>
+          )}
           <p className="rounded-xl border border-primary/20 bg-primary/5 p-4 text-sm leading-relaxed font-medium text-foreground">
             {syllabus.hook}
           </p>

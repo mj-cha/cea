@@ -7,6 +7,33 @@ export interface CourseSyllabus {
   sourceNote?: string;
 }
 
+const availableCoverIds = new Set<string>([
+  "board-valueup",
+  "rating-upgrade",
+  "startup-esg-course",
+  "ghg-scope3",
+  "issb-kssb",
+  "supply-chain-dd",
+  "esg-101",
+  "hmc-env-energy",
+  "hmc-env-waste",
+  "hmc-soc-diversity",
+  "hmc-soc-child-labor",
+  "hmc-soc-security-hr",
+  "hmc-soc-conflict-minerals",
+  "hmc-soc-supplier-hr-env",
+  "hmc-soc-ohs",
+  "hmc-soc-hazardous",
+  "hmc-gov-anticorruption",
+  "hmc-gov-infosec",
+  "hmc-gov-ai-ethics",
+]);
+
+export function getCourseCoverUrl(courseId: string): string | null {
+  if (!availableCoverIds.has(courseId)) return null;
+  return `${import.meta.env.BASE_URL}course-covers/${courseId}.png`;
+}
+
 const detailedSyllabi: Record<string, CourseSyllabus> = {
   "hmc-soc-supplier-hr-env": {
     hook: "현대차그룹·EcoVadis 공급망 평가에서 배점이 가장 높은 '협력사 인권·환경' 문항을 60분 실무 강의와 행동규범 점검표로 한 번에 통과합니다.",
