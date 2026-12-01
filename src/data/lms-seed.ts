@@ -206,6 +206,17 @@ export const initialUsers: UserAccount[] = [
 
 export const initialAdmins: AdminMember[] = [
   {
+    id: "adm-0",
+    name: "차명진 대표이사",
+    email: "mj.cha@cea.co.kr",
+    grade: "총괄관리자",
+    department: "대표이사 · ESG총괄",
+    status: "활동중",
+    lastLogin: "2026-12-01 09:00",
+    permissions: ["전체메뉴", "수료증일괄발급", "법인계약승인", "결제/매출열람", "관리자권한부여"],
+    handledCount: 160,
+  },
+  {
     id: "adm-1",
     name: "CEA 총괄관리자",
     email: "admin@cea.co.kr",

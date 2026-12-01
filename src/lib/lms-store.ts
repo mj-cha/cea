@@ -36,6 +36,7 @@ import {
   updateSupabasePassword,
   type AuthActionResult,
 } from "@/lib/supabase-auth";
+import { syncCourseMediaV2, syncEnrollmentProgressV2 } from "@/lib/supabase-v2";
 import type {
   AdminAuditLog,
   AdminMember,
@@ -315,13 +316,23 @@ export function LmsProvider({ children }: { children: ReactNode }) {
 
   const updateProgress = (userId: string, courseId: string, nextPct: number) => {
     const clamped = Math.max(0, Math.min(100, Math.round(nextPct)));
-    const passRate = courseMedia.find((m) => m.courseId === courseId)?.passRate ?? 80;
+    const cm = courseMedia.find((m) => m.courseId === courseId);
+    const passRate = cm?.passRate ?? 80;
     setUsers((prev) => computeUpdatedUserProgress(prev, userId, courseId, clamped, passRate));
+    void syncEnrollmentProgressV2({
+      courseId,
+      progressPct: clamped,
+      passRate,
+      certNo: users.find((u) => u.id === userId)?.certNumbers[courseId] ?? `CEA-2026-${Math.floor(1100 + Math.random() * 8900)}`,
+      hmcCode: cm?.hmcCode,
+      ecovadisCode: cm?.ecovadisCode,
+    });
   };
 
   const updateCourseMedia: LmsContextValue["updateCourseMedia"] = (courseId, patch) => {
     setCourseMedia((prev) => prev.map((m) => (m.courseId === courseId ? { ...m, ...patch, updatedAt: nowDate() } : m)));
     addLog("콘텐츠수정", courseMedia.find((m) => m.courseId === courseId)?.title ?? courseId, `영상(${patch.videoSourceType}) 및 수료 기준(${patch.passRate}%) 변경`);
+    void syncCourseMediaV2(courseId, patch);
   };
 
   const updateUserRole = (userId: string, role: UserRole) => {

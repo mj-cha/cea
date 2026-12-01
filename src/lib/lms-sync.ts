@@ -7,6 +7,7 @@ import type {
   UserAccount,
 } from "@/lib/lms-types";
 import { getSupabaseConfig, pullLmsStateFromSupabase, pushLmsStateToSupabase } from "@/lib/supabase-client";
+import { pullCoursesV2 } from "@/lib/supabase-v2";
 
 export const STORAGE_KEY = "cea_lms_state_v3";
 export const AUTH_STORAGE_KEY = "cea_auth_user_v3";
@@ -175,8 +176,19 @@ export function useLmsCloudSync(
       return;
     }
     if (res.data) onHydrate(res.data);
+    const v2Courses = await pullCoursesV2();
+    if (v2Courses?.length) {
+      const v2Map = new Map(v2Courses.map((c) => [c.courseId, c]));
+      const base = res.data?.courseMedia?.length ? res.data.courseMedia : courseMedia;
+      onHydrate({
+        courseMedia: base.map((m) => {
+          const patch = v2Map.get(m.courseId);
+          return patch ? { ...m, ...patch } : m;
+        }),
+      });
+    }
     setSyncStatus("성공");
-    setSyncMessage("성공: Supabase 클라우드 동기화 완료");
+    setSyncMessage(v2Courses?.length ? "성공: Supabase v2 관계형 DB 동기화 완료" : "성공: Supabase 클라우드 동기화 완료");
   }, [onHydrate]);
 
   const syncToCloud = useCallback(async () => {
