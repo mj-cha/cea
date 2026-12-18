@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "audit:cto": "node C:/Users/aweth/.agents/scripts/cto-audit.mjs --dir .",
+    "audit:cto": "node C:/Users/PC/.agents/scripts/cto-audit.mjs --dir .",
     "ui:add": "shadcn add",
     "figma:parse": "figma connect parse",
     "figma:create": "figma connect create",

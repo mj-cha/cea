@@ -207,8 +207,8 @@ export const initialUsers: UserAccount[] = [
 export const initialAdmins: AdminMember[] = [
   {
     id: "adm-0",
-    name: "차명진 대표이사",
-    email: "mj.cha@cea.co.kr",
+    name: "CEA 대표관리자",
+    email: "ceo@cea.co.kr",
     grade: "총괄관리자",
     department: "대표이사 · ESG총괄",
     status: "활동중",

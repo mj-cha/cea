@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+Allow: /ai-workshop.html
+Allow: /transition-finance-taxonomy.html
+Allow: /supply-chain-esg.html
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://www.cea.co.kr/sitemap.xml
